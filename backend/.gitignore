@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg-info/
+.Python
+build/
+dist/
+
+# Virtual environment
+venv/
+.env
+env/
+.env/
+
+# IDE-specific files
+.vscode/
+.idea/
+*.iml
+
+# Database files
+*.sqlite3
+*.db
+instance/
+
+# Flask-specific files
+.flaskenv
+*.session
+upload/ # Or any directory where user uploads are stored
+
+# Logs and temporary files
+*.log
+tmp/
+.DS_Store # macOS specific
