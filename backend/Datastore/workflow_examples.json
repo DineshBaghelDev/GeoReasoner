@@ -1,0 +1,65 @@
+[
+  {
+    "task": "Flood Risk Mapping in Kerala",
+    "region": "Kerala, India",
+    "workflow": [
+      "load_raster(file_path='kerala_dem.tif')",
+      "calculate_slope(dem_raster='kerala_dem')",
+      "load_raster(file_path='kerala_rainfall.tif')",
+      "load_vector(file_path='historical_floods.geojson')",
+      "reproject(data='historical_floods', target_crs='EPSG:4326')",
+      "clip_to_region(data='kerala_rainfall', region='kerala_boundary.shp')",
+      "overlay_union(gdf1='historical_floods', gdf2='kerala_boundary')",
+      "compute_zonal_stats(raster='kerala_rainfall', zones='historical_floods')",
+      "calculate_distance(gdf='historical_floods')",
+      "merge_rasters(rasters=['kerala_dem', 'kerala_rainfall'])"
+    ]
+  },
+  {
+    "task": "Urban Expansion Detection",
+    "region": "Delhi NCR",
+    "workflow": [
+      "load_vector(file_path='urban_boundary_2000.shp')",
+      "load_vector(file_path='urban_boundary_2020.shp')",
+      "reproject(data='urban_boundary_2020', target_crs='EPSG:3857')",
+      "intersect(gdf1='urban_boundary_2020', gdf2='urban_boundary_2000')",
+      "calculate_distance(gdf='urban_boundary_2000')"
+    ]
+  },
+  {
+    "task": "Site Suitability for Solar Plant",
+    "region": "Rajasthan",
+    "workflow": [
+      "load_raster(file_path='solar_irradiance.tif')",
+      "load_vector(file_path='power_grid_locations.geojson')",
+      "calculate_slope(dem_raster='rajasthan_dem.tif')",
+      "buffer_geometry(gdf='power_grid_locations', distance=5000)",
+      "clip_to_region(data='solar_irradiance', region='rajasthan_boundary.shp')",
+      "compute_zonal_stats(raster='solar_irradiance', zones='power_grid_locations')",
+      "normalize_raster(raster='solar_irradiance')",
+      "reclassify_raster(raster='solar_irradiance', rules={0:1, 1:2, 2:3})"
+    ]
+  },
+  {
+    "task": "Land Cover Classification",
+    "region": "Assam",
+    "workflow": [
+      "load_raster(file_path='sentinel2_nir.tif')",
+      "load_raster(file_path='sentinel2_red.tif')",
+      "calculate_ndvi(nir_band='sentinel2_nir', red_band='sentinel2_red')",
+      "reclassify_raster(raster='ndvi_result', rules={0.1:1, 0.3:2, 0.5:3})",
+      "vectorize_raster(raster='ndvi_result')"
+    ]
+  },
+  {
+    "task": "Watershed Delineation",
+    "region": "Western Ghats",
+    "workflow": [
+      "load_raster(file_path='dem_ghats.tif')",
+      "calculate_slope(dem_raster='dem_ghats')",
+      "fill_nulls_raster(raster='dem_ghats')",
+      "calculate_distance(gdf='river_lines.geojson')",
+      "clip_to_region(data='dem_ghats', region='ghats_boundary.shp')"
+    ]
+  }
+]

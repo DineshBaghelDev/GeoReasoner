@@ -1,0 +1,173 @@
+[
+  {
+    "function": "load_vector",
+    "description": "Loads vector data from a file (e.g., .shp, .geojson)",
+    "args": {
+      "file_path": "str"
+    },
+    "output": "GeoDataFrame"
+  },
+  {
+    "function": "load_raster",
+    "description": "Reads raster data from a file",
+    "args": {
+      "file_path": "str"
+    },
+    "output": "Raster dataset"
+  },
+  {
+    "function": "reproject",
+    "description": "Reprojects geospatial data to a different CRS",
+    "args": {
+      "data": "GeoDataFrame or raster",
+      "target_crs": "str"
+    },
+    "output": "Reprojected data"
+  },
+  {
+    "function": "clip_to_region",
+    "description": "Clips a dataset to a given vector boundary",
+    "args": {
+      "data": "GeoDataFrame or raster",
+      "region": "GeoDataFrame"
+    },
+    "output": "Clipped data"
+  },
+  {
+    "function": "calculate_slope",
+    "description": "Calculates slope from a DEM raster",
+    "args": {
+      "dem_raster": "Raster dataset"
+    },
+    "output": "Slope raster"
+  },
+  {
+    "function": "buffer_geometry",
+    "description": "Generates buffer zones around geometries",
+    "args": {
+      "gdf": "GeoDataFrame",
+      "distance": "float"
+    },
+    "output": "Buffered GeoDataFrame"
+  },
+  {
+    "function": "intersect",
+    "description": "Performs geometric intersection of two vector datasets",
+    "args": {
+      "gdf1": "GeoDataFrame",
+      "gdf2": "GeoDataFrame"
+    },
+    "output": "Intersected GeoDataFrame"
+  },
+  {
+    "function": "overlay_union",
+    "description": "Unions two vector layers using overlay",
+    "args": {
+      "gdf1": "GeoDataFrame",
+      "gdf2": "GeoDataFrame"
+    },
+    "output": "Union result"
+  },
+  {
+    "function": "rasterize_vector",
+    "description": "Converts vector features into a raster grid",
+    "args": {
+      "gdf": "GeoDataFrame",
+      "reference_raster": "Raster"
+    },
+    "output": "Raster dataset"
+  },
+  {
+    "function": "vectorize_raster",
+    "description": "Converts raster data into vector format",
+    "args": {
+      "raster": "Raster"
+    },
+    "output": "GeoDataFrame"
+  },
+  {
+    "function": "calculate_ndvi",
+    "description": "Calculates NDVI from satellite imagery",
+    "args": {
+      "nir_band": "Raster",
+      "red_band": "Raster"
+    },
+    "output": "NDVI raster"
+  },
+  {
+    "function": "resample_raster",
+    "description": "Changes resolution of raster data",
+    "args": {
+      "raster": "Raster",
+      "scale": "float"
+    },
+    "output": "Resampled raster"
+  },
+  {
+    "function": "mask_raster",
+    "description": "Masks raster data using a vector boundary",
+    "args": {
+      "raster": "Raster",
+      "mask": "GeoDataFrame"
+    },
+    "output": "Masked raster"
+  },
+  {
+    "function": "fill_nulls_raster",
+    "description": "Fills null or nodata pixels in a raster",
+    "args": {
+      "raster": "Raster"
+    },
+    "output": "Filled raster"
+  },
+  {
+    "function": "compute_zonal_stats",
+    "description": "Computes statistics of raster values within vector zones",
+    "args": {
+      "raster": "Raster",
+      "zones": "GeoDataFrame"
+    },
+    "output": "Zonal statistics"
+  },
+  {
+    "function": "merge_rasters",
+    "description": "Merges multiple raster tiles into one",
+    "args": {
+      "rasters": "List of raster paths"
+    },
+    "output": "Merged raster"
+  },
+  {
+    "function": "merge_vectors",
+    "description": "Merges multiple GeoDataFrames",
+    "args": {
+      "gdfs": "List of GeoDataFrames"
+    },
+    "output": "Merged GeoDataFrame"
+  },
+  {
+    "function": "reclassify_raster",
+    "description": "Reclassifies raster values into categories",
+    "args": {
+      "raster": "Raster",
+      "rules": "Dict[int, int]"
+    },
+    "output": "Reclassified raster"
+  },
+  {
+    "function": "normalize_raster",
+    "description": "Normalizes raster values to a 0\u20131 scale",
+    "args": {
+      "raster": "Raster"
+    },
+    "output": "Normalized raster"
+  },
+  {
+    "function": "calculate_distance",
+    "description": "Calculates distance from geometries in vector layer",
+    "args": {
+      "gdf": "GeoDataFrame"
+    },
+    "output": "Distance raster"
+  }
+]
