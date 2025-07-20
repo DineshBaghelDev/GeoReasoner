@@ -12,7 +12,7 @@ agent = Agent(Config.model, Config.url)
 
 @app.route('/', methods=['GET'])
 def test():
-    # Testoing endpoint
+    # Testing endpoint
     data = {"message": "Server is live"}
     return jsonify(data)
 
