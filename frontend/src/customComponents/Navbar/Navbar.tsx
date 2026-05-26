@@ -8,7 +8,7 @@ import { PanelLeftOpen } from "lucide-react";
 const Navbar = () => {
   return (
     <div className="w-full flex items-center justify-center md:gap-5 gap-2.5">
-    <SheetTrigger>
+    <SheetTrigger asChild>
     <motion.button
     animate={{ y: 0 }}
     initial={{ y: -100 }}

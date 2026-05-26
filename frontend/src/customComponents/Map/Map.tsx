@@ -15,12 +15,16 @@ L.Icon.Default.mergeOptions({
   shadowUrl: markerShadow,
 })
 
-const Map: React.FC = () => {
-  const keralaCenter: [number, number] = [10.8505, 76.2711]
+interface MapProps {
+  center?: [number, number]
+  label?: string
+}
+
+const Map: React.FC<MapProps> = ({ center = [10.8505, 76.2711], label = 'Study Area' }) => {
 
   return (
     <MapContainer
-      center={keralaCenter}
+      center={center}
       zoom={7}
       scrollWheelZoom
       style={{ height: '500px', width: '80%' , margin: '40px auto'}}
@@ -29,9 +33,9 @@ const Map: React.FC = () => {
         attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <Marker position={keralaCenter}>
+      <Marker position={center}>
         <Popup>
-          Kerala - Flood Risk Zone
+          {label}
         </Popup>
       </Marker>
     </MapContainer>

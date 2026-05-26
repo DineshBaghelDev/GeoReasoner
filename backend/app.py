@@ -20,12 +20,32 @@ def test():
 @app.route('/plan', methods=['POST'])
 def plan():
     global agent
-    query = request.get_json()['query']
+    payload = request.get_json(silent=True) or {}
+    query = payload.get('query', '').strip()
+    if not query:
+        return jsonify({"success": False, "error": "query is required"}), 400
     plan_data = agent.plan_workflow(query)
     
     return jsonify({
         "success": True,
         "plan": plan_data
+    })
+
+
+@app.route('/analysis', methods=['POST'])
+def analysis():
+    global agent
+    payload = request.get_json(silent=True) or {}
+    query = payload.get('query', '').strip()
+
+    if not query:
+        return jsonify({"success": False, "error": "query is required"}), 400
+
+    result = agent.solve(query)
+
+    return jsonify({
+        "success": True,
+        "result": result,
     })
     
 if __name__ == '__main__':
