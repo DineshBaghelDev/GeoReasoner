@@ -17,6 +17,7 @@ env/
 # IDE-specific files
 .vscode/
 .idea/
+.idea
 *.iml
 
 # Database files
